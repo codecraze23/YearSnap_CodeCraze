@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instant Age Calculator_BY_CodeCraze</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjZmZkMTc0IiBkPSJNOTYgOTZjMTcuNy0yMC44IDQzLjEtMzMuNyA3MS4yLTM1LjggOC0uNiAxNi4xLjMgMjMuOCAyLjYgNy0yLjMgMTUuMS0zLjIgMjMuMS0yLjYgMjguMiAyLjEgNTMuNSAxNSA3MS4yIDM1LjggMTcuNy0yMC44IDQzLjEtMzMuNyA3MS4yLTM1LjggOC0uNiAxNi4xLjMgMjMuOCAyLjYgNy0yLjMgMTUuMS0zLjIgMjMuMS0yLjZhOTcgOTcgMCAwIDEgNzEuMiAzNS44YzE3LjcgMjAuOCAyNy41IDQ3LjMgMjcuNSA3NC43djQyLjdjMCA1LjYtMy44IDEwLjUtOS4yIDExLjgtNi44IDEuNy0xMy43LTIuNC0xNC44LTkuMy0uMS0uNy0uMi0xLjQtLjItMi4xVjE3MC43YzAtMTguNC02LjktMzYuMS0xOS41LTQ5LjZhNjUgNjUgMCAwIDAtNDcuNS0yMy45Yy01LjQgMC0xMC43LjctMTUuOCAyYTE2IDE2IDAgMCAwLTExLjkgMTAuMUEzMiAzMiAwIDAgMS0zNTIgMTI4YzAtMTcuNy0xNC4zLTMyLTMyLTMycy0zMiAxNC4zLTMyIDMyYzAgMTQuNi05LjUgMjcuNC0yMy4zIDMxLjVhMTYgMTYgMCAwIDAtMTEuOSAxMC4xQTMyIDMyIDAgMCAxIDIyNCAxOTJjMC0xNy43LTE0LjMtMzItMzItMzJzLTMyIDE0LjMtMzIgMzJjMCAxNC42LTkuNSAyNy40LTIzLjMgMzEuNWExNiAxNiAwIDAgMC0xMS45IDEwLjFBMzIgMzIgMCAwIDEgOTYgMjU2Yy0xNy43IDAtMzItMTQuMy0zMi0zMnYtNTMuM2MwLTI3LjQgOS44LTUzLjkgMjcuNS03NC43WiIvPjxwYXRoIGZpbGw9IiNmNDczM2QiIGQ9Ik0zODQgNDgwYzAgMTcuNy0xNC4zIDMyLTMyIDMySDY0Yy0xNy43IDAtMzItMTQuMy0zMi0zMnMxNC4zLTMyIDMyLTMyaDI4OGMxNy43IDAgMzIgMTQuMyAzMiAzMnptNjQtNDBjMCAxNy43LTE0LjMgMzItMzIgMzJzLTMyLTE0LjMtMzItMzIgMTQuMy0zMiAzMi0zMiAzMiAxNC4zIDMyIDMyem0wLTgwYzAtMzUuMy0yOC43LTY0LTY0LTY0SDM4NGwtNDgtMTEySDgwYy0xNy43IDAtMzItMTQuMy0zMi0zMnMxNC4zLTMyIDMyLTMyaDI4OGwuMS4zQzQxMy4yIDE1OS44IDQ0OCAxOTkuOCA0NDggMjQ4djExMnoiLz48L3N2Zz4=">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <style id="app-style">
+    body {
+      font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+      height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    
+    .glassmorphism {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+    }
+    
+    .age-box {
+      transition: all 0.5s ease;
+    }
+    
+    .age-value {
+      font-variant-numeric: tabular-nums;
+      transition: color 0.3s ease;
+    }
+    
+    .count-animation {
+      animation: pulse 1s ease-in-out;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    
+    input[type="date"] {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      color: white;
+      padding: 12px 16px;
+      font-size: 18px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+    
+    input[type="date"]:focus {
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+    }
+    
+    .whatsapp-btn {
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      border-radius: 50px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    
+    .whatsapp-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+    
+    /* Particle animation */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    @keyframes floatAnimation {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      50% { opacity: 0.8; }
+      100% { transform: translateY(-100vh) translateX(20px); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4">
+  <div id="particles-container" class="fixed top-0 left-0 w-full h-full"></div>
+  
+  <div class="container max-w-lg mx-auto my-8 px-4">
+    <h1 class="text-4xl md:text-5xl font-bold text-center text-white mb-8 animate__animated animate__fadeInDown">
+      Instant Age Calculator
+    </h1>
+    
+    <div class="mb-8 text-center animate__animated animate__fadeIn">
+      <label for="birthdate" class="block text-white text-lg mb-2">Select your date of birth</label>
+      <input type="date" id="birthdate" class="w-full md:w-3/4 mx-auto text-center" max="2025-12-31">
+    </div>
+    
+    <div id="age-container" class="glassmorphism p-6 md:p-8 mx-auto mb-6 hidden animate__animated animate__fadeIn">
+      <div class="grid grid-cols-2 gap-4">
+        <div class="age-box p-4 text-center">
+          <div class="text-2xl mb-1">🎉</div>
+          <div class="text-white font-bold text-lg mb-1">Years</div>
+          <div id="years" class="age-value text-white text-3xl font-bold">0</div>
+        </div>
+        
+        <div class="age-box p-4 text-center">
+          <div class="text-2xl mb-1">🗓️</div>
+          <div class="text-white font-bold text-lg mb-1">Months</div>
+          <div id="months" class="age-value text-white text-3xl font-bold">0</div>
+        </div>
+        
+        <div class="age-box p-4 text-center">
+          <div class="text-2xl mb-1">📅</div>
+          <div class="text-white font-bold text-lg mb-1">Days</div>
+          <div id="days" class="age-value text-white text-3xl font-bold">0</div>
+        </div>
+        
+        <div class="age-box p-4 text-center">
+          <div class="text-2xl mb-1">🕒</div>
+          <div class="text-white font-bold text-lg mb-1">Hours</div>
+          <div id="hours" class="age-value text-white text-3xl font-bold">0</div>
+        </div>
+        
+        <div class="age-box p-4 text-center">
+          <div class="text-2xl mb-1">⏱️</div>
+          <div class="text-white font-bold text-lg mb-1">Minutes</div>
+          <div id="minutes" class="age-value text-white text-3xl font-bold">0</div>
+        </div>
+        
+        <div class="age-box p-4 text-center">
+          <div class="text-2xl mb-1">⏰</div>
+          <div class="text-white font-bold text-lg mb-1">Seconds</div>
+          <div id="seconds" class="age-value text-white text-3xl font-bold">0</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="text-center">
+      <button id="whatsapp-btn" class="whatsapp-btn hidden text-white font-bold py-4 px-8 text-lg animate__animated animate__fadeIn">
+        Share My Age on WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <script id="app-script">
+    // Create particles
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles-container');
+      const numberOfParticles = 30;
+      
+      for (let i = 0; i < numberOfParticles; i++) {
+        setTimeout(() => {
+          const particle = document.createElement('div');
+          particle.classList.add('particle');
+          
+          // Random size between 5px and 20px
+          const size = Math.random() * 15 + 5;
+          particle.style.width = `${size}px`;
+          particle.style.height = `${size}px`;
+          
+          // Random position
+          const posX = Math.random() * window.innerWidth;
+          const posY = Math.random() * window.innerHeight + window.innerHeight;
+          particle.style.left = `${posX}px`;
+          particle.style.top = `${posY}px`;
+          
+          // Animation
+          const duration = Math.random() * 10 + 10; // 10-20s
+          particle.style.animation = `floatAnimation ${duration}s linear infinite`;
+          
+          particlesContainer.appendChild(particle);
+        }, i * 300);
+      }
+    }
+    
+    // Calculate and display age
+    function calculateAge(birthdate) {
+      const birthDate = new Date(birthdate);
+      const ageContainer = document.getElementById('age-container');
+      const whatsappBtn = document.getElementById('whatsapp-btn');
+      
+      if (isNaN(birthDate.getTime())) {
+        ageContainer.classList.add('hidden');
+        whatsappBtn.classList.add('hidden');
+        return;
+      }
+      
+      ageContainer.classList.remove('hidden');
+      whatsappBtn.classList.remove('hidden');
+      
+      function updateAge() {
+        const now = new Date();
+        
+        // Calculate difference
+        const diffTime = now - birthDate;
+        
+        const years = Math.floor(diffTime / (1000 * 60 * 60 * 24 * 365.25));
+        const months = Math.floor((diffTime % (1000 * 60 * 60 * 24 * 365.25)) / (1000 * 60 * 60 * 24 * 30.44));
+        const days = Math.floor((diffTime % (1000 * 60 * 60 * 24 * 30.44)) / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diffTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diffTime % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diffTime % (1000 * 60)) / 1000);
+        
+        // Update DOM with animation
+        updateElementWithAnimation('years', years);
+        updateElementWithAnimation('months', months);
+        updateElementWithAnimation('days', days);
+        updateElementWithAnimation('hours', hours);
+        updateElementWithAnimation('minutes', minutes);
+        updateElementWithAnimation('seconds', seconds);
+      }
+      
+      // Initial update
+      updateAge();
+      
+      // Update every second
+      return setInterval(updateAge, 1000);
+    }
+    
+    // Update element with animation when value changes
+    function updateElementWithAnimation(id, value) {
+      const element = document.getElementById(id);
+      const currentValue = parseInt(element.innerText);
+      
+      if (currentValue !== value) {
+        element.innerText = value;
+        element.classList.add('count-animation');
+        setTimeout(() => {
+          element.classList.remove('count-animation');
+        }, 1000);
+      } else {
+        element.innerText = value;
+      }
+    }
+    
+    // Share on WhatsApp
+    function shareOnWhatsApp() {
+      const years = document.getElementById('years').innerText;
+      const months = document.getElementById('months').innerText;
+      const days = document.getElementById('days').innerText;
+      
+      const message = `Hey! I am ${years} Years, ${months} Months, ${days} Days old! Calculate your live age here: ${window.location.href}`;
+      const encodedMessage = encodeURIComponent(message);
+      const whatsappUrl = `https://wa.me/?text=${encodedMessage}`;
+      
+      window.open(whatsappUrl, '_blank');
+    }
+    
+    // Initialize the app
+    document.addEventListener('DOMContentLoaded', () => {
+      createParticles();
+      
+      const birthdateInput = document.getElementById('birthdate');
+      const whatsappBtn = document.getElementById('whatsapp-btn');
+      let ageInterval;
+      
+      birthdateInput.addEventListener('change', (e) => {
+        if (ageInterval) {
+          clearInterval(ageInterval);
+        }
+        
+        ageInterval = calculateAge(e.target.value);
+      });
+      
+      whatsappBtn.addEventListener('click', shareOnWhatsApp);
+      
+      // Set max date to today
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      let mm = today.getMonth() + 1;
+      let dd = today.getDate();
+      
+      if (mm < 10) mm = '0' + mm;
+      if (dd < 10) dd = '0' + dd;
+      
+      birthdateInput.setAttribute('max', `${yyyy}-${mm}-${dd}`);
+    });
+  </script>
+</body>
+</html>
